@@ -38,8 +38,12 @@ public class MentorService {
         mentor.setFirstName(newMentor.getFirstName());
         mentor.setLastName(newMentor.getLastName());
         mentor.setEmail(newMentor.getEmail());
-        mentor.setStudyRoom(newMentor.getStudyRoom());
-        mentor.setSubjects(newMentor.getSubjects());
+        if (newMentor.getStudyRoom() != null) {
+            mentor.setStudyRoom(newMentor.getStudyRoom());
+        }
+        if (newMentor.getSubjects() != null && !newMentor.getSubjects().isEmpty()) {
+            mentor.setSubjects(newMentor.getSubjects());
+        }
         mentorRepository.save(mentor);
         return "Mentor updated successfully";
     }
